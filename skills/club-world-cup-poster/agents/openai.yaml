@@ -1,0 +1,3 @@
+display_name: 俱乐部世界杯海报
+short_description: 输入俱乐部名称，使用固定经典指南模板核查数据并生成可下载世界杯观战海报。
+default_prompt: 为曼联生成 2026 世界杯观战海报

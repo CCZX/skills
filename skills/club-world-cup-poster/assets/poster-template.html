@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>曼联 · 世界杯 2026 观战指南 SVG</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #211c17;
+      --paper: #f3ead8;
+      --ink: #161411;
+      --muted: #706a5d;
+      --line: #d8ccb5;
+      --red: #b0121b;
+      --deep-red: #7b0710;
+      --gold: #cba12a;
+      --blue: #114f9a;
+      --green: #158246;
+      --orange: #e06c24;
+      --pink: #fae5e7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--paper);
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(22, 20, 17, .92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(243, 234, 216, .14);
+    }
+
+    button, a {
+      appearance: none;
+      border: 1px solid rgba(243, 234, 216, .28);
+      border-radius: 6px;
+      background: #f3ead8;
+      color: #161411;
+      padding: 9px 14px;
+      font: 700 13px/1 "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .poster-card {
+      margin: 0 auto 36px;
+    }
+
+    .poster-meta {
+      width: 570px;
+      max-width: 100%;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #f3ead8;
+    }
+
+    .poster-meta h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    .poster-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .poster-actions button {
+      padding: 8px 11px;
+      font-size: 12px;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      color: #f3ead8;
+    }
+
+    .stage {
+      width: min(100%, 650px);
+      margin: 0 auto;
+      padding: 18px 0 40px;
+    }
+
+    svg {
+      display: block;
+      width: 570px;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .38);
+      background: var(--paper);
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button data-export-png="poster" data-file="man-united-world-cup-2026-guide-classic" type="button">导出经典版 PNG</button>
+    <button data-export-svg="poster" data-file="man-united-world-cup-2026-guide-classic" type="button">下载经典版 SVG</button>
+  </div>
+  <div class="stage">
+    <section class="poster-card">
+      <div class="poster-meta">
+        <h2>01 经典指南</h2>
+        <div class="poster-actions">
+          <button data-export-png="poster" data-file="man-united-world-cup-2026-guide-classic" type="button">PNG</button>
+          <button data-export-svg="poster" data-file="man-united-world-cup-2026-guide-classic" type="button">SVG</button>
+        </div>
+      </div>
+      <svg id="poster" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 2500" width="570" height="2500" role="img" aria-labelledby="title desc">
+        <title id="title">曼联 2026 世界杯观战指南</title>
+        <desc id="desc">曼联球员与候选球员的世界杯小组赛程、参战名单和看点信息图。</desc>
+        <defs>
+          <style>
+            .paper{fill:#f3ead8}.ink{fill:#161411}.muted{fill:#706a5d}.red{fill:#b0121b}.gold{fill:#cba12a}.blue{fill:#114f9a}.green{fill:#158246}.orange{fill:#e06c24}
+            .line{stroke:#d8ccb5;stroke-width:1}.rule{stroke:#161411;stroke-width:2}
+            text{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;letter-spacing:0}
+            .serif{font-family:Georgia,serif}.heavy{font-weight:900}.bold{font-weight:700}.small{font-size:9px}.tiny{font-size:8px}
+          </style>
+        </defs>
+        <rect width="570" height="2500" fill="#f3ead8"/>
+        <rect width="570" height="18" fill="#7b0710"/>
+        <rect y="18" width="570" height="2" fill="#cba12a"/>
+        <g id="content"></g>
+      </svg>
+    </section>
+  </div>
+
+  <script>
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.getElementById("poster");
+    const root = document.getElementById("content");
+    const C = {
+      ink: "#161411",
+      muted: "#706a5d",
+      line: "#d8ccb5",
+      red: "#b0121b",
+      deepRed: "#7b0710",
+      gold: "#cba12a",
+      blue: "#114f9a",
+      green: "#158246",
+      orange: "#e06c24",
+      pink: "#fae5e7",
+      shade: "rgba(217,205,181,.32)"
+    };
+
+    function el(tag, attrs = {}, parent = root) {
+      const node = document.createElementNS(NS, tag);
+      Object.entries(attrs).forEach(([key, value]) => {
+        if (key === "text") node.textContent = value;
+        else node.setAttribute(key, value);
+      });
+      parent.appendChild(node);
+      return node;
+    }
+
+    function text(x, y, value, attrs = {}, parent = root) {
+      return el("text", {
+        x, y,
+        fill: attrs.fill || C.ink,
+        "font-size": attrs.size || 10,
+        "font-weight": attrs.weight || 500,
+        "font-family": attrs.family || '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif',
+        "letter-spacing": attrs.spacing || 0,
+        "text-anchor": attrs.anchor || "start",
+        text: value
+      }, parent);
+    }
+
+    function line(x1, y1, x2, y2, color = C.line, width = 1) {
+      el("line", { x1, y1, x2, y2, stroke: color, "stroke-width": width });
+    }
+
+    function rect(x, y, width, height, fill, attrs = {}) {
+      el("rect", { x, y, width, height, fill, ...attrs });
+    }
+
+    function dot(x, y, color) {
+      el("circle", { cx: x, cy: y, r: 2.7, fill: color });
+    }
+
+    function bulletText(x, y, value, color = C.green) {
+      dot(x, y - 3, color);
+      text(x + 9, y, value, { size: 10, fill: "#3a352d" });
+    }
+
+    function multilineText(x, y, value, maxChars, attrs = {}, leading = 16) {
+      const chars = Array.from(value);
+      const lines = [];
+      let row = "";
+      chars.forEach((char) => {
+        row += char;
+        if (row.length >= maxChars || /[。；]/.test(char)) {
+          lines.push(row);
+          row = "";
+        }
+      });
+      if (row) lines.push(row);
+      lines.forEach((lineText, index) => {
+        text(x, y + index * leading, lineText, attrs);
+      });
+    }
+
+    function sectionHead(y, title, aside = "") {
+      text(34, y, title, { size: 12, weight: 900, spacing: 7 });
+      if (aside) text(536, y, aside, { size: 9, fill: C.muted, anchor: "end" });
+    }
+
+    const flags = {
+      "墨西哥": "🇲🇽",
+      "南非": "🇿🇦",
+      "巴西": "🇧🇷",
+      "摩洛哥": "🇲🇦",
+      "英格兰": "🏴",
+      "克罗地亚": "🇭🇷",
+      "科特迪瓦": "🇨🇮",
+      "厄瓜多尔": "🇪🇨",
+      "荷兰": "🇳🇱",
+      "日本": "🇯🇵",
+      "比利时": "🇧🇪",
+      "埃及": "🇪🇬",
+      "葡萄牙": "🇵🇹",
+      "刚果民主共和国": "🇨🇩",
+      "阿根廷": "🇦🇷",
+      "阿尔及利亚": "🇩🇿",
+      "海地": "🇭🇹",
+      "苏格兰": "🏴",
+      "德国": "🇩🇪",
+      "瑞典": "🇸🇪",
+      "伊朗": "🇮🇷",
+      "奥地利": "🇦🇹",
+      "乌兹别克斯坦": "🇺🇿",
+      "加纳": "🇬🇭",
+      "库拉索": "🇨🇼",
+      "突尼斯": "🇹🇳",
+      "新西兰": "🇳🇿",
+      "约旦": "🇯🇴",
+      "哥伦比亚": "🇨🇴",
+      "巴拿马": "🇵🇦"
+    };
+
+    function flagFixtureTitle(value) {
+      const parts = value.split(" vs ");
+      if (parts.length !== 2) return value;
+      const left = parts[0].trim();
+      const right = parts[1].trim();
+      return `${flags[left] || ""} ${left} vs ${flags[right] || ""} ${right}`.replace(/\s+/g, " ").trim();
+    }
+
+    function drawHeader() {
+      line(34, 51, 536, 51, C.ink, 2);
+      text(34, 78, "UNITED GUIDE", { size: 10, spacing: 8, family: "Georgia,serif" });
+      text(536, 78, "MAY 2026 · REV.1", { size: 10, spacing: 5, anchor: "end" });
+      text(34, 137, "红魔", { size: 58, weight: 900, fill: C.red });
+      text(181, 137, "出征", { size: 58, weight: 500 });
+      text(34, 176, "MANCHESTER UNITED · WORLD CUP 2026", { size: 13, weight: 900, spacing: 5 });
+      text(34, 195, "联网校正版 · 北京时间 · 以最终 26 人名单为准", { size: 10, fill: C.muted, spacing: 1.5 });
+      text(536, 141, "24", { size: 54, fill: C.gold, family: "Georgia,serif", anchor: "end" });
+      text(536, 166, "FIXTURES", { size: 9, weight: 900, spacing: 3, anchor: "end" });
+      text(536, 187, "9 国晋级 · 入围状态校对", { size: 9, fill: C.muted, anchor: "end" });
+      line(34, 216, 536, 216);
+    }
+
+    const teams = [
+      ["葡萄牙", "K 组 · 名单待官宣", [
+        ["B 费：预测必入/核心中场", C.gold],
+        ["达洛特：预测大概率入选", C.gold],
+        ["官方 26 人名单尚未发布", C.blue],
+        ["最终名单预计 5/19 后确认", C.red]
+      ]],
+      ["巴 西", "C 组 · 26 人名单待定", [
+        ["卡塞米罗：入初选/预测高", C.gold],
+        ["库尼亚：入初选/锋线热门", C.gold],
+        ["最终 26 人名单待 CBF 官宣", C.blue],
+        ["巴西中前场竞争极高", C.red]
+      ]],
+      ["科特迪瓦", "E 组 · 关注边路", [
+        ["阿玛德：已官宣 26 人名单", C.green],
+        ["右路/前场轮换重要选择", C.gold],
+        ["FIFA 已发布科特迪瓦名单", C.green],
+        ["出场顺位仍看临场状态", C.blue]
+      ]],
+      ["荷 兰", "F 组 · 后防线", [
+        ["德利赫特：预测入选/伤病观察", C.gold],
+        ["齐尔克泽：锋线候选", C.blue],
+        ["马拉西亚：边缘候选/低概率", C.blue],
+        ["荷兰最终名单尚未发布", C.red]
+      ]],
+      ["英格兰", "L 组 · 青训看点", [
+        ["梅努：初选/竞争 26 人席位", C.blue],
+        ["卢克·肖：左后卫候选/伤情观察", C.blue],
+        ["芒特：未稳，预测低概率", C.red],
+        ["英格兰 26 人名单预计 5/22", C.blue]
+      ]],
+      ["阿根廷", "J 组 · 防线", [
+        ["利马：入 55 人初选/预测高", C.gold],
+        ["健康状态决定最终 26 人", C.red],
+        ["加纳乔已转会切尔西，不计入曼联口径", C.blue],
+        ["卫冕冠军流量焦点", C.gold]
+      ]],
+      ["其他", "待资格/最终名单", [
+        ["拉门斯：比利时已官宣 26 人", C.green],
+        ["马兹拉维：摩洛哥已晋级/预测入选", C.gold],
+        ["巴因德尔：土耳其已晋级/门将候选", C.blue],
+        ["谢什科/霍伊伦/奥纳纳：国家未晋级", C.red],
+        ["安东尼已转会贝蒂斯，不计入曼联口径", C.red]
+      ]]
+    ];
+
+    function drawTeams() {
+      sectionHead(247, "参 战 名 单", "优先参考官方名单；未官宣则按近期征召与竞技水平预测");
+      [["官宣26人", C.green], ["预测高", C.gold], ["候选/待官宣", C.blue], ["低概率/风险", C.red]].forEach((item, i) => {
+        const x = 36 + i * 126;
+        dot(x, 267, item[1]);
+        text(x + 9, 270, item[0], { size: 9, fill: "#4d483e" });
+      });
+
+      let y = 296;
+      teams.forEach(([name, meta, items], index) => {
+        line(34, y - 12, 536, y - 12, index ? C.line : "#cbb998");
+        text(34, y, name, { size: 11, weight: 900, fill: C.red, spacing: 3 });
+        text(34, y + 18, meta, { size: 9, fill: C.muted });
+        bulletText(132, y, items[0][0], items[0][1]);
+        bulletText(132, y + 19, items[1][0], items[1][1]);
+        bulletText(306, y, items[2][0], items[2][1]);
+        bulletText(306, y + 19, items[3][0], items[3][1]);
+        y += 58;
+      });
+      rect(34, 695, 502, 36, "rgba(217,205,181,.32)");
+      multilineText(46, 711, "◎ 入围口径：先确认国家是否晋级决赛圈；已发 26 人名单标“官宣”，未发则参考最近大名单、国家队资历、俱乐部出场与伤病预测。", 46, { size: 9, fill: "#615a4f" }, 14);
+      line(34, 752, 536, 752);
+    }
+
+    const matchdays = [
+      ["第一章", "MATCHDAY 1 · 6.12 - 6.18", "8 MATCHES", [
+        ["01", "03:00", "6.12 周五", "A 组 · 开幕", "墨西哥 vs 南非", "揭幕战 · 北京时间校正", C.red],
+        ["02", "06:00", "6.14 周日", "C 组 · 巴西首秀", "巴西 vs 摩洛哥", "卡塞米罗/库尼亚 · 马兹拉维", C.gold],
+        ["03", "04:00", "6.18 周四", "L 组 · 英格兰", "英格兰 vs 克罗地亚", "梅努/肖/芒特候选", C.blue],
+        ["04 · 必看", "07:00", "6.15 周一", "E 组 · 红魔边路", "科特迪瓦 vs 厄瓜多尔", "阿玛德首秀观察", C.red, true],
+        ["05", "04:00", "6.15 周一", "F 组 · 荷兰首秀", "荷兰 vs 日本", "德利赫特 · 齐尔克泽候选", C.blue],
+        ["06", "03:00", "6.16 周二", "G 组 · 比利时", "比利时 vs 埃及", "拉门斯入围 · 门将顺位观察", C.ink],
+        ["07 · 必看", "01:00", "6.18 周四", "K 组 · B 费", "葡萄牙 vs 刚果民主共和国", "布鲁诺/达洛特首战", C.red, true],
+        ["08", "09:00", "6.17 周三", "J 组 · 卫冕冠军", "阿根廷 vs 阿尔及利亚", "利马候选 · 加纳乔已离队", C.orange]
+      ]],
+      ["第二章", "MATCHDAY 2 · 6.19 - 6.24", "8 MATCHES", [
+        ["09", "09:00", "6.20 周六", "C 组 · 巴西", "巴西 vs 海地", "巴西轮换机会 · 库尼亚窗口", C.gold],
+        ["10", "06:00", "6.20 周六", "C 组 · 摩洛哥", "苏格兰 vs 摩洛哥", "马兹拉维出线形势", C.ink],
+        ["11", "04:00", "6.21 周日", "E 组 · 强强线", "德国 vs 科特迪瓦", "阿玛德面对高强度防线", C.red],
+        ["12 · 关注", "01:00", "6.21 周日", "F 组 · 荷兰", "荷兰 vs 瑞典", "德利赫特防线组合", C.blue, true],
+        ["13", "03:00", "6.22 周一", "G 组 · 比利时", "比利时 vs 伊朗", "拉门斯出场顺位观察", C.ink],
+        ["14", "01:00", "6.23 周二", "J 组 · 南美", "阿根廷 vs 奥地利", "利马身体状态是重点", C.orange],
+        ["15 · 必看", "01:00", "6.24 周三", "K 组 · 葡萄牙", "葡萄牙 vs 乌兹别克斯坦", "布鲁诺核心局", C.red, true],
+        ["16", "04:00", "6.24 周三", "L 组 · 英格兰", "英格兰 vs 加纳", "梅努/肖/芒特候选观察", C.blue]
+      ]],
+      ["第三章", "MATCHDAY 3 · 6.25 - 6.28", "8 MATCHES", [
+        ["17", "06:00", "6.25 周四", "C 组 · 巴西", "苏格兰 vs 巴西", "卡塞米罗/库尼亚 · 出线排位", C.gold],
+        ["18 · 出线", "04:00", "6.26 周五", "E 组 · 决战", "库拉索 vs 科特迪瓦", "阿玛德小组末轮", C.red, true],
+        ["19", "07:00", "6.26 周五", "F 组 · 荷兰", "突尼斯 vs 荷兰", "德利赫特防线组合", C.blue],
+        ["20", "11:00", "6.27 周六", "G 组 · 比利时", "新西兰 vs 比利时", "门将轮换可能", C.ink],
+        ["21 · 必看", "10:00", "6.28 周日", "J 组 · 火力", "约旦 vs 阿根廷", "利马候选", C.red, true],
+        ["22", "07:30", "6.28 周日", "K 组 · 葡萄牙", "哥伦比亚 vs 葡萄牙", "B 费末轮管理与轮换", C.orange],
+        ["23", "05:00", "6.28 周日", "L 组 · 英格兰", "巴拿马 vs 英格兰", "梅努可能迎来机会", C.blue],
+        ["24", "06:00", "6.25 周四", "C 组 · 摩洛哥", "摩洛哥 vs 海地", "马兹拉维末轮观察", C.ink]
+      ]]
+    ];
+
+    function drawFixture(x, y, f) {
+      const [idx, hour, date, group, title, players, color, hi] = f;
+      if (hi) rect(x - 10, y - 16, 244, 70, C.pink);
+      text(x, y, idx, { size: 10, weight: 900, fill: C.red, spacing: 1 });
+      text(x, y + 25, hour, { size: 23, weight: 900 });
+      text(x, y + 43, date, { size: 8, fill: C.muted });
+      line(x + 77, y - 8, x + 77, y + 46, color, 3);
+      text(x + 87, y, group, { size: 8, fill: C.muted, spacing: 2 });
+      text(x + 87, y + 19, flagFixtureTitle(title), { size: 13, weight: 900 });
+      text(x + 87, y + 38, players, { size: 8.5, fill: hi ? C.red : "#766d5e", weight: hi ? 900 : 500 });
+    }
+
+    function drawMatchdays() {
+      let y = 783;
+      matchdays.forEach(([cn, en, matches, fixtures]) => {
+        line(34, y, 536, y);
+        line(34, y + 45, 536, y + 45, C.ink);
+        text(34, y + 30, cn, { size: 11, weight: 900, fill: C.red, spacing: 4 });
+        text(100, y + 30, en, { size: 9, fill: C.muted, spacing: 4 });
+        text(536, y + 30, matches, { size: 10, weight: 900, spacing: 2, anchor: "end" });
+        let fy = y + 76;
+        fixtures.forEach((f, i) => {
+          const col = i % 2;
+          const row = Math.floor(i / 2);
+          drawFixture(col ? 302 : 34, fy + row * 82, f);
+        });
+        y += 45 + Math.ceil(fixtures.length / 2) * 82 + 32;
+      });
+      return y;
+    }
+
+    function drawFocus(y) {
+      line(34, y, 536, y);
+      sectionHead(y + 36, "本 届 看 点");
+      const items = [
+        [C.red, "红魔内战", "巴西线、葡萄牙线、阿根廷与英格兰半区都可能牵出曼联球员直接对话。"],
+        [C.gold, "B 费负荷管理", "葡萄牙三轮间隔紧，布鲁诺若继续承担高球权，需要关注首发时间与淘汰赛体能。"],
+        [C.blue, "年轻人窗口", "梅努、阿玛德、齐尔克泽等人的名单位置与出场顺位，是观察曼联新周期的重要线索。"],
+        [C.ink, "伤病与转会变量", "利马、卢克肖等人健康状态，以及外租/转会归属，会决定最终海报名单是否需要更新。"]
+      ];
+      let iy = y + 77;
+      items.forEach(([color, title, body]) => {
+        line(34, iy - 7, 34, iy + 42, color, 4);
+        text(47, iy, title, { size: 11, weight: 900, spacing: 2 });
+        multilineText(47, iy + 22, body, 43, { size: 10, fill: "#655e52" }, 16);
+        iy += 64;
+      });
+      line(34, iy + 8, 536, iy + 8);
+      text(285, iy + 48, "UNITED STATES · CANADA · MEXICO", { size: 10, weight: 800, fill: C.deepRed, spacing: 6, anchor: "middle" });
+      text(285, iy + 74, "6.12 — 7.20 · 2026", { size: 15, fill: C.red, family: "Georgia,serif", spacing: 7, anchor: "middle" });
+      text(285, iy + 95, "COME ON YOU REDS", { size: 11, weight: 900, fill: C.red, spacing: 8, anchor: "middle" });
+      text(34, 2468, "所有时间为北京时间 · 数据截至 2026-05-17 · 非官方球迷版", { size: 8, fill: C.muted, spacing: 1 });
+    }
+
+    function drawPoster() {
+      drawHeader();
+      drawTeams();
+      const endY = drawMatchdays();
+      drawFocus(endY + 8);
+    }
+
+    function svgSize(targetSvg) {
+      const parts = (targetSvg.getAttribute("viewBox") || "0 0 570 2500").split(/\s+/).map(Number);
+      return { width: parts[2] || 570, height: parts[3] || 2500 };
+    }
+
+    function svgString(targetSvg = svg) {
+      const size = svgSize(targetSvg);
+      const clone = targetSvg.cloneNode(true);
+      clone.setAttribute("xmlns", NS);
+      clone.setAttribute("width", String(size.width));
+      clone.setAttribute("height", String(size.height));
+      return `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(clone)}`;
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportSvg(svgId, filename) {
+      const targetSvg = document.getElementById(svgId);
+      downloadBlob(new Blob([svgString(targetSvg)], { type: "image/svg+xml;charset=utf-8" }), `${filename}.svg`);
+    }
+
+    function exportPng(svgId, filename) {
+      const targetSvg = document.getElementById(svgId);
+      const xml = svgString(targetSvg);
+      const url = URL.createObjectURL(new Blob([xml], { type: "image/svg+xml;charset=utf-8" }));
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        const scale = 2;
+        const size = svgSize(targetSvg);
+        const canvas = document.createElement("canvas");
+        canvas.width = size.width * scale;
+        canvas.height = size.height * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.fillStyle = "#f3ead8";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob((blob) => {
+          downloadBlob(blob, `${filename}.png`);
+        }, "image/png");
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        alert("导出失败：当前浏览器没有成功载入 SVG。可以先下载 SVG，再用浏览器或设计软件打开导出。");
+      };
+      img.src = url;
+    }
+
+    function compact(value, maxChars) {
+      const chars = Array.from(value);
+      return chars.length > maxChars ? `${chars.slice(0, maxChars - 1).join("")}…` : value;
+    }
+
+    function bindDownloads() {
+      document.querySelectorAll("[data-export-png]").forEach((button) => {
+        button.addEventListener("click", () => exportPng(button.dataset.exportPng, button.dataset.file));
+      });
+      document.querySelectorAll("[data-export-svg]").forEach((button) => {
+        button.addEventListener("click", () => exportSvg(button.dataset.exportSvg, button.dataset.file));
+      });
+    }
+
+    drawPoster();
+    bindDownloads();
+  </script>
+</body>
+</html>
